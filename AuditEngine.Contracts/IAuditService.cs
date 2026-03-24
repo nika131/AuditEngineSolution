@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace AuditEngine.Contracts
 {
     [ServiceContract]
-    internal interface IAuditService
+    public interface IAuditService
     {
         [OperationContract]
         Task<bool> LogEventAsync(string applicationName, string eventType, string detailes);

@@ -23,7 +23,7 @@ namespace AuditEngine.Host
 
         protected override void OnStart(string[] args)
         {
-            _host = new ServiceHost(typeof(AuditWinService));
+            _host = new ServiceHost(typeof(AuditService));
             _host.Open();
         }
 

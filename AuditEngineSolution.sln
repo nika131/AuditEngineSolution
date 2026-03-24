@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuditEngine.Contracts", "Au
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuditEngine.Host", "AuditEngine.Host\AuditEngine.Host.csproj", "{51ABF0BE-900E-45AF-A9C3-1EA30C47A276}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AuditEngine.Client", "AuditEngine.Client\AuditEngine.Client.csproj", "{AA80304D-A0DB-43DA-9C16-0150CF45A686}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{51ABF0BE-900E-45AF-A9C3-1EA30C47A276}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{51ABF0BE-900E-45AF-A9C3-1EA30C47A276}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{51ABF0BE-900E-45AF-A9C3-1EA30C47A276}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA80304D-A0DB-43DA-9C16-0150CF45A686}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA80304D-A0DB-43DA-9C16-0150CF45A686}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA80304D-A0DB-43DA-9C16-0150CF45A686}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA80304D-A0DB-43DA-9C16-0150CF45A686}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

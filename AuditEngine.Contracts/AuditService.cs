@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace AuditEngine.Contracts
 {
-    internal class AuditService : IAuditService
+    public class AuditService : IAuditService
     {
         public async Task<bool> LogEventAsync(string applicationName, string eventType, string detailes)
         {
