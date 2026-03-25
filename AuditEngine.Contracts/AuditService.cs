@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,8 +11,24 @@ namespace AuditEngine.Contracts
     {
         public async Task<bool> LogEventAsync(string applicationName, string eventType, string detailes)
         {
-            Console.WriteLine($"[LOGGED] {DateTime.Now}: {applicationName} - {eventType}");
-            await Task.Delay(500);
+            string logMessage = ($"[LOGGED] {DateTime.Now}: {applicationName} - {eventType}");
+            string sourceName = "AuditEngineService";
+
+            try
+            {
+                if (!EventLog.SourceExists(sourceName))
+                {
+                    EventLog.CreateEventSource(sourceName, "Application");
+                }
+
+                EventLog.WriteEntry(sourceName, logMessage, EventLogEntryType.Information);
+            }
+            catch (Exception ex)
+            {
+                return false;
+            }
+
+            await Task.Delay(5000);
             return true;
         }
 

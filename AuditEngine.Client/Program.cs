@@ -29,7 +29,17 @@ namespace AuditEngine.Client
 
                 Console.WriteLine("Requesting Heavy Report Asynchronously...");
                 string reportName = await proxy.GenerateHeavyReportAsync("Account");
-                Console.WriteLine($"Report Generated: {reportName}");
+                Task<string> reportTask = proxy.GenerateHeavyReportAsync("Accounting");
+                Console.Write("Client main thead is free. doing other work");
+
+                while (!reportTask.IsCompleted)
+                {
+                    Console.Write(".");
+                    await Task.Delay(500);
+                }
+                Console.WriteLine("\n");
+
+                Console.WriteLine($"[SUCCESS] Report Generate: {reportName}");
 
                 ((IClientChannel)proxy).Close();
                 factory.Close();
